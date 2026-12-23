@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | LUXEDRIVE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit',sans-serif; }
+    body { background:#f5f7fb; color:#0f172a; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:16px 32px; background:#fff; border-bottom:1px solid #e2e8f0; position:sticky; top:0; z-index:90; }
+    .dots { font-size:28px; cursor:pointer; padding:4px 12px; border-radius:8px; }
+    .dots:hover { background:#f1f5f9; }
+    .sidebar { position:fixed; right:-270px; top:0; width:270px; height:100%; background:#0b132b; color:#fff; padding:30px 20px; transition:.3s; z-index:1000; }
+    .sidebar.open { right:0; }
+    .sidebar a { display:block; color:#cbd5e1; padding:12px; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.08); cursor:pointer; }
+    .sidebar a:hover { color:#f97316; }
+    .admin-main { padding:32px; max-width:1300px; margin:0 auto; }
+    .login-box { max-width:420px; margin:80px auto; background:#fff; padding:32px; border-radius:16px; border:1px solid #e2e8f0; box-shadow:0 15px 40px rgba(15,23,42,0.08); }
+    .login-box input, .admin-main input { padding:11px; margin:6px 0; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; width:100%; }
+    .btn { padding:10px 18px; border:none; border-radius:999px; font-weight:700; cursor:pointer; background:#f97316; color:#fff; }
+    .btn.full { width:100%; margin-top:10px; padding:12px; }
+    .btn.del { background:#ef4444; padding:7px 14px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; background:#fff; border-radius:12px; overflow:hidden; }
+    th, td { border-bottom:1px solid #e2e8f0; padding:10px; text-align:left; font-size:14px; }
+    th { background:#0b132b; color:#fff; }
+    .card-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:20px; background:#fff; padding:18px; border-radius:12px; }
+    .car-item { display:flex; align-items:center; gap:15px; background:#fff; border:1px solid #e2e8f0; padding:10px 14px; border-radius:10px; margin-bottom:10px; }
+    .car-item img { width:90px; height:60px; object-fit:cover; border-radius:6px; }
+    .settings-box { background:#fff; padding:24px; border-radius:12px; max-width:460px; border:1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen: Inputs Khali, Koi Password Save/Likha Nahi -->
+  <div id="loginScreen" class="login-box">
+    <h2>Admin Login</h2>
+    <input type="email" id="adminEmail" placeholder="Enter Admin Email" autocomplete="off" />
+    <input type="password" id="adminPass" placeholder="Enter Password" autocomplete="off" />
+    <button onclick="adminLogin()" class="btn full">Login</button>
+    <p id="loginMsg" style="color:#ef4444;margin-top:10px;font-size:14px;"></p>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" style="display:none;">
+    <div class="topbar">
+      <h2>LUXEDRIVE <span style="color:#f97316;">Admin</span></h2>
+      <div class="dots" onclick="toggleSidebar()" title="Menu">⋮</div>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+      <h3 style="color:#f97316;margin-bottom:20px;">Menu</h3>
+      <a onclick="showPage('dashboard')">Dashboard</a>
+      <a onclick="showPage('orders')">Orders (Selling)</a>
+      <a onclick="showPage('bookings')">Bookings (Rent)</a>
+      <a onclick="showPage('cars')">Cars Management</a>
+      <a onclick="showPage('settings')">Settings</a>
+      <a onclick="logout()" style="color:#f87171;">Logout</a>
+    </div>
+
+    <div class="admin-main">
+      <div id="page-dashboard">
+        <h2>Dashboard</h2>
+        <p id="dashCount" style="margin-top:10px;">Loading...</p>
+      </div>
+
+      <div id="page-orders" style="display:none;">
+        <h2>Buy Orders</h2>
+        <div id="ordersTable"></div>
+      </div>
+
+      <div id="page-bookings" style="display:none;">
+        <h2>Rent Bookings</h2>
+        <div id="bookingsTable"></div>
+      </div>
+
+      <div id="page-cars" style="display:none;">
+        <h2>Cars Management</h2>
+        <div class="card-row">
+          <input id="cName" placeholder="Car Name" />
+          <input id="cCategory" placeholder="Category (SUV/Sports/Supercar/Electric/Coupe)" />
+          <input id="cPrice" placeholder="Price ($120,000)" />
+          <input id="cRent" placeholder="Rent ($350/day)" />
+          <input id="cImg" placeholder="Image URL or images/cars/car1.jpg" />
+          <button onclick="addCar()" class="btn">Add Car</button>
+        </div>
+        <div id="carsList"></div>
+      </div>
+
+      <div id="page-settings" style="display:none;">
+        <h2 style="margin-bottom:14px;">Settings</h2>
+        <div class="settings-box">
+          <h3 style="margin-bottom:10px;">Change Admin Email / Password</h3>
+          <input id="newEmail" placeholder="New Admin Email" />
+          <input id="newPass" type="password" placeholder="New Password" />
+          <button onclick="updateCredentials()" class="btn full">Save Credentials</button>
+          <p id="credMsg" style="margin-top:10px;font-size:14px;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:5000/api';
+    let sessionToken = '';
+
+    async function adminLogin() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPass').value.trim();
+      const msg = document.getElementById('loginMsg');
+      msg.innerText = '';
+
+      if (!email || !password) {
+        msg.innerText = 'Email aur password dono bharein';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.token) {
+          sessionToken = data.token;
+          document.getElementById('adminPass').value = ''; // password clear
+          openAdmin();
+        } else {
+          msg.innerText = data.msg || 'Galat email ya password';
+        }
+      } catch {
+        msg.innerText = 'Backend se connect nahi ho raha. Terminal mein server chalayein.';
+      }
+    }
+
+    function openAdmin() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadData();
+    }
+
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+    function showPage(p) {
+      ['dashboard','orders','bookings','cars','settings'].forEach(x => {
+        document.getElementById('page-' + x).style.display = (x === p) ? 'block' : 'none';
+      });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function logout() {
+      sessionToken = '';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'block';
+      document.getElementById('adminEmail').value = '';
+      document.getElementById('adminPass').value = '';
+      document.getElementById('loginMsg').innerText = '';
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${API}/admin/data`, {
+          headers: { Authorization: `Bearer ${sessionToken}` }
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        renderAll(data);
+      } catch {
+        document.getElementById('dashCount').innerText =
+          'Backend se connect nahi hua ya session expire ho gaya. Dobara login karein.';
+      }
+    }
+
+    function renderAll(data) {
+      const orders = data.orders || [], bookings = data.bookings || [], cars = data.cars || [];
+      document.getElementById('dashCount').innerText =
+        `Total Buy Orders: ${orders.length} | Total Rent Bookings: ${bookings.length} | Total Cars: ${cars.length}`;
+
+      const renderTable = list => {
+        if (!list.length) return '<p style="margin-top:14px;">Koi record nahi.</p>';
+        return `<table>
+          <tr><th>Order ID</th><th>TXN ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Car</th><th>Date</th><th>Message</th></tr>
+          ${list.map(r => `<tr><td>${r.orderId}</td><td>${r.txnId}</td><td>${r.name}</td><td>${r.phone}</td><td>${r.email}</td><td>${r.carName}</td><td>${r.date}</td><td>${r.message}</td></tr>`).join('')}
+        </table>`;
+      };
+      document.getElementById('ordersTable').innerHTML = renderTable(orders);
+      document.getElementById('bookingsTable').innerHTML = renderTable(bookings);
+
+      document.getElementById('carsList').innerHTML = cars.map(c => `
+        <div class="car-item">
+          <img src="${c.image.startsWith('http') ? c.image : '../' + c.image}" alt="${c.name}" />
+          <div><b>${c.name}</b> (${c.category || 'Luxury'})<br>${c.price} | ${c.rent}</div>
+          <button onclick="deleteCar(${c.id})" class="btn del" style="margin-left:auto;">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    async function addCar() {
+      const payload = {
+        name: document.getElementById('cName').value.trim(),
+        category: document.getElementById('cCategory').value.trim() || 'Coupe',
+        price: document.getElementById('cPrice').value.trim(),
+        rent: document.getElementById('cRent').value.trim(),
+        image: document.getElementById('cImg').value.trim()
+      };
+      if (!payload.name || !payload.price || !payload.rent || !payload.image) {
+        return alert('Saari fields bharein');
+      }
+      try {
+        const res = await fetch(`${API}/admin/cars`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.id) { alert('Car added!'); loadData(); }
+        else alert(data.msg);
+      } catch {
+        alert('Backend chalayein');
+      }
+    }
+
+    async function deleteCar(id) {
+      if (!confirm('Delete this car?')) return;
+      await fetch(`${API}/admin/cars/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${sessionToken}` }
+      });
+      loadData();
+    }
+
+    async function updateCredentials() {
+      const email = document.getElementById('newEmail').value.trim();
+      const newPassword = document.getElementById('newPass').value.trim();
+      const msg = document.getElementById('credMsg');
+      if (!email && !newPassword) return msg.innerText = 'Kuch to likhein';
+
+      try {
+        const res = await fetch(`${API}/admin/update-credentials`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+          body: JSON.stringify({ email, newPassword })
+        });
+        const data = await res.json();
+        msg.innerText = data.msg || 'Updated';
+        document.getElementById('newPass').value = '';
+      } catch {
+        msg.innerText = 'Backend error';
+      }
+    }
+  </script>
+</body>
+</html>

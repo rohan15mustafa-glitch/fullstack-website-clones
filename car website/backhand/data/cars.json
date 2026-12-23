@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "name": "Range Rover Autobiography",
+    "category": "SUV",
+    "price": "$155,000",
+    "rent": "$390/day",
+    "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 2,
+    "name": "Toyota Land Cruiser Prado",
+    "category": "SUV",
+    "price": "$85,000",
+    "rent": "$210/day",
+    "image": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 3,
+    "name": "Cadillac Escalade V",
+    "category": "SUV",
+    "price": "$150,000",
+    "rent": "$370/day",
+    "image": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 4,
+    "name": "Mercedes-Benz G63 AMG",
+    "category": "SUV",
+    "price": "$179,000",
+    "rent": "$460/day",
+    "image": "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 5,
+    "name": "Lamborghini Urus",
+    "category": "SUV",
+    "price": "$230,000",
+    "rent": "$600/day",
+    "image": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 6,
+    "name": "Rolls-Royce Cullinan",
+    "category": "SUV",
+    "price": "$391,000",
+    "rent": "$950/day",
+    "image": "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 7,
+    "name": "BMW XM Label Red",
+    "category": "SUV",
+    "price": "$186,000",
+    "rent": "$440/day",
+    "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 8,
+    "name": "Audi RS Q8",
+    "category": "SUV",
+    "price": "$135,000",
+    "rent": "$350/day",
+    "image": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 9,
+    "name": "Porsche 911 Turbo S",
+    "category": "Sports",
+    "price": "$207,000",
+    "rent": "$480/day",
+    "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 10,
+    "name": "Audi RS7 Sportback",
+    "category": "Sports",
+    "price": "$128,000",
+    "rent": "$340/day",
+    "image": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 11,
+    "name": "Aston Martin DB12",
+    "category": "Sports",
+    "price": "$248,000",
+    "rent": "$600/day",
+    "image": "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 12,
+    "name": "Jaguar F-Type R",
+    "category": "Sports",
+    "price": "$106,000",
+    "rent": "$290/day",
+    "image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 13,
+    "name": "BMW M4 Competition",
+    "category": "Sports",
+    "price": "$98,000",
+    "rent": "$270/day",
+    "image": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 14,
+    "name": "Chevrolet Corvette Z06",
+    "category": "Sports",
+    "price": "$115,000",
+    "rent": "$310/day",
+    "image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 15,
+    "name": "Lamborghini Huracán EVO",
+    "category": "Supercar",
+    "price": "$248,000",
+    "rent": "$650/day",
+    "image": "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 16,
+    "name": "McLaren GT",
+    "category": "Supercar",
+    "price": "$215,000",
+    "rent": "$580/day",
+    "image": "https://images.unsplash.com/photo-1627454820516-dc767bcb4d3e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 17,
+    "name": "Maserati MC20",
+    "category": "Supercar",
+    "price": "$217,000",
+    "rent": "$590/day",
+    "image": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 18,
+    "name": "Audi R8 V10 Performance",
+    "category": "Supercar",
+    "price": "$208,000",
+    "rent": "$540/day",
+    "image": "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 19,
+    "name": "Ferrari SF90 Stradale",
+    "category": "Supercar",
+    "price": "$524,000",
+    "rent": "$1100/day",
+    "image": "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 20,
+    "name": "Ford GT Heritage",
+    "category": "Supercar",
+    "price": "$500,000",
+    "rent": "$1050/day",
+    "image": "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 21,
+    "name": "Porsche Taycan Turbo S",
+    "category": "Electric",
+    "price": "$187,000",
+    "rent": "$420/day",
+    "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 22,
+    "name": "Tesla Model S Plaid",
+    "category": "Electric",
+    "price": "$89,000",
+    "rent": "$250/day",
+    "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 23,
+    "name": "BMW i8 Roadster",
+    "category": "Electric",
+    "price": "$164,000",
+    "rent": "$400/day",
+    "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 24,
+    "name": "Audi e-tron GT",
+    "category": "Electric",
+    "price": "$106,000",
+    "rent": "$280/day",
+    "image": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 25,
+    "name": "Lucid Air Dream Edition",
+    "category": "Electric",
+    "price": "$169,000",
+    "rent": "$390/day",
+    "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 26,
+    "name": "Mercedes-AMG GT 63",
+    "category": "Coupe",
+    "price": "$142,000",
+    "rent": "$380/day",
+    "image": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 27,
+    "name": "Ferrari Roma",
+    "category": "Coupe",
+    "price": "$247,000",
+    "rent": "$620/day",
+    "image": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 28,
+    "name": "Bentley Continental GT",
+    "category": "Coupe",
+    "price": "$235,000",
+    "rent": "$550/day",
+    "image": "https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 29,
+    "name": "BMW M8 Competition",
+    "category": "Coupe",
+    "price": "$146,000",
+    "rent": "$360/day",
+    "image": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 30,
+    "name": "Lexus LC 500",
+    "category": "Coupe",
+    "price": "$98,000",
+    "rent": "$260/day",
+    "image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80"
+  }
+]

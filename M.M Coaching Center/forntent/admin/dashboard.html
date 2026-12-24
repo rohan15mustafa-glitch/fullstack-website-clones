@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | MMM Coaching Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', sans-serif; }
+    body { background:#FAF5FF; color:#111827; }
+    .topbar {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:16px 32px; background:#fff; border-bottom:1px solid #EDE9FE;
+      position:sticky; top:0; z-index:90;
+    }
+    .top-left { display:flex; align-items:center; gap:12px; }
+    .dots {
+      font-size:24px; cursor:pointer; width:42px; height:42px; border-radius:12px;
+      border:1px solid #DDD6FE; background:#FAF5FF; color:#6D28D9;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .dots:hover { background:#6D28D9; color:#fff; }
+    .sidebar {
+      position:fixed; left:-280px; top:0; width:280px; height:100%;
+      background:#2E1065; color:#fff; padding:30px 20px;
+      transition:.3s; z-index:1000; box-shadow:12px 0 36px rgba(46,16,101,0.3);
+    }
+    .sidebar.open { left:0; }
+    .sidebar h3 { color:#F5D0FE; margin-bottom:20px; }
+    .sidebar a {
+      display:block; color:#DDD6FE; padding:12px; text-decoration:none;
+      border-bottom:1px solid rgba(255,255,255,0.08); cursor:pointer; border-radius:8px;
+    }
+    .sidebar a:hover { background:rgba(255,255,255,0.1); color:#fff; }
+    .admin-main { padding:32px; max-width:1300px; margin:0 auto; }
+    .login-box {
+      max-width:420px; margin:80px auto; background:#fff; padding:34px;
+      border-radius:22px; border:1px solid #EDE9FE;
+      border-top:5px solid #6D28D9;
+      box-shadow:0 20px 50px rgba(109,40,217,0.12);
+    }
+    .login-box h2 { color:#2E1065; margin-bottom:6px; }
+    .login-box input, .admin-main input {
+      padding:11px 14px; margin:6px 0; background:#FAFAFF;
+      border:1px solid #DDD6FE; border-radius:12px; width:100%; font-size:14px;
+    }
+    .btn {
+      padding:11px 20px; border:none; border-radius:999px; font-weight:700;
+      cursor:pointer; background:#6D28D9; color:#fff;
+    }
+    .btn.full { width:100%; margin-top:10px; padding:13px; }
+    .btn.del { background:#EF4444; padding:7px 14px; font-size:12px; }
+    table {
+      width:100%; border-collapse:collapse; margin-top:20px;
+      background:#fff; border-radius:16px; overflow:hidden;
+      box-shadow:0 10px 30px rgba(109,40,217,0.08);
+    }
+    th, td { border-bottom:1px solid #EDE9FE; padding:10px 12px; text-align:left; font-size:13.5px; }
+    th { background:#2E1065; color:#fff; }
+    .card-row {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+      gap:10px; margin-bottom:20px; background:#fff; padding:18px;
+      border-radius:16px; border:1px solid #EDE9FE;
+    }
+    .course-item {
+      display:flex; align-items:center; gap:15px; background:#fff;
+      border:1px solid #EDE9FE; padding:12px 14px; border-radius:12px; margin-bottom:10px;
+    }
+    .settings-box {
+      background:#fff; padding:24px; border-radius:16px;
+      max-width:460px; border:1px solid #EDE9FE;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blank Login Every Time -->
+  <div id="loginScreen" class="login-box">
+    <h2>🔐 Admin Login</h2>
+    <p style="font-size:13px;color:#6B7280;margin-bottom:10px;">MMM Coaching Center Portal</p>
+    <input type="email" id="adminEmail" placeholder="Enter Admin Email" autocomplete="off" />
+    <input type="password" id="adminPass" placeholder="Enter Password" autocomplete="off" />
+    <button onclick="adminLogin()" class="btn full">Login to Admin Panel</button>
+    <p id="loginMsg" style="color:#EF4444;margin-top:10px;font-size:14px;"></p>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" style="display:none;">
+    <div class="topbar">
+      <div class="top-left">
+        <div class="dots" onclick="toggleSidebar()" title="Open Menu">⋮</div>
+        <h2>MMM <span style="color:#6D28D9;">Admin</span></h2>
+      </div>
+      <a href="../index.html" style="color:#6D28D9;text-decoration:none;font-weight:700;">← Back to Website</a>
+    </div>
+
+    <div id="sidebar" class="sidebar">
+      <h3>Admin Menu</h3>
+      <a onclick="showPage('dashboard')">Dashboard</a>
+      <a onclick="showPage('orders')">Admissions (Orders)</a>
+      <a onclick="showPage('bookings')">Inquiries</a>
+      <a onclick="showPage('courses')">Programs & Subjects</a>
+      <a onclick="showPage('settings')">Settings</a>
+      <a onclick="logout()" style="color:#FCA5A5;">Logout</a>
+    </div>
+
+    <div class="admin-main">
+      <div id="page-dashboard">
+        <h2>Dashboard Overview</h2>
+        <p id="dashCount" style="margin-top:10px;">Loading...</p>
+      </div>
+
+      <div id="page-orders" style="display:none;">
+        <h2>Admission Forms</h2>
+        <div id="ordersTable"></div>
+      </div>
+
+      <div id="page-bookings" style="display:none;">
+        <h2>Inquiries</h2>
+        <div id="bookingsTable"></div>
+      </div>
+
+      <div id="page-courses" style="display:none;">
+        <h2>Programs & Subjects Management</h2>
+        <div class="card-row">
+          <input id="cTitle" placeholder="Program Title" />
+          <input id="cLevel" placeholder="Level (9th Metric / 1st Year / University)" />
+          <input id="cSubject" placeholder="Subject" />
+          <input id="cDuration" placeholder="Duration (6 Months)" />
+          <input id="cFee" placeholder="Fee (Rs. 3,000/month)" />
+          <input id="cDesc" placeholder="Description" />
+          <button onclick="addCourse()" class="btn">Add Program</button>
+        </div>
+        <div id="coursesList"></div>
+      </div>
+
+      <div id="page-settings" style="display:none;">
+        <h2 style="margin-bottom:14px;">Settings</h2>
+        <div class="settings-box">
+          <h3 style="margin-bottom:10px;">Change Admin Email / Password</h3>
+          <input id="newEmail" placeholder="New Admin Email" />
+          <input id="newPass" type="password" placeholder="New Password" />
+          <button onclick="updateCredentials()" class="btn full">Save Credentials</button>
+          <p id="credMsg" style="margin-top:10px;font-size:14px;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'http://localhost:5000/api';
+    let sessionToken = '';
+
+    async function adminLogin() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPass').value.trim();
+      const msg = document.getElementById('loginMsg');
+      msg.innerText = '';
+
+      if (!email || !password) {
+        msg.innerText = 'Email aur password dono bharein';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.token) {
+          sessionToken = data.token;
+          document.getElementById('adminPass').value = '';
+          openAdmin();
+        } else {
+          msg.innerText = data.msg || 'Galat email ya password';
+        }
+      } catch (err) {
+        msg.innerText = 'Backend se connect nahi ho raha. Terminal mein server chalayein.';
+      }
+    }
+
+    function openAdmin() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadData();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function showPage(p) {
+      ['dashboard','orders','bookings','courses','settings'].forEach(x => {
+        document.getElementById('page-' + x).style.display = (x === p) ? 'block' : 'none';
+      });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function logout() {
+      sessionToken = '';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'block';
+      document.getElementById('adminEmail').value = '';
+      document.getElementById('adminPass').value = '';
+      document.getElementById('loginMsg').innerText = '';
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`${API}/admin/data`, {
+          headers: { Authorization: `Bearer ${sessionToken}` }
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        renderAll(data);
+      } catch (err) {
+        document.getElementById('dashCount').innerText =
+          'Backend se connect nahi hua ya session expire ho gaya. Dobara login karein.';
+      }
+    }
+
+    function renderAll(data) {
+      const orders = data.orders || [];
+      const bookings = data.bookings || [];
+      const courses = data.courses || [];
+
+      document.getElementById('dashCount').innerText =
+        `Total Admissions: ${orders.length} | Total Inquiries: ${bookings.length} | Total Programs: ${courses.length}`;
+
+      const renderTable = list => {
+        if (!list.length) return '<p style="margin-top:14px;">Koi record nahi.</p>';
+        return `<table>
+          <tr><th>Reg ID</th><th>TXN ID</th><th>Student</th><th>Parent</th><th>Phone</th><th>Email</th><th>Level</th><th>Program</th><th>Date</th><th>Message</th></tr>
+          ${list.map(r => `<tr>
+            <td>${r.orderId}</td><td>${r.txnId}</td><td>${r.studentName}</td><td>${r.parentName}</td>
+            <td>${r.phone}</td><td>${r.email}</td><td>${r.level}</td><td>${r.program}</td>
+            <td>${r.date}</td><td>${r.message}</td>
+          </tr>`).join('')}
+        </table>`;
+      };
+
+      document.getElementById('ordersTable').innerHTML = renderTable(orders);
+      document.getElementById('bookingsTable').innerHTML = renderTable(bookings);
+
+      document.getElementById('coursesList').innerHTML = courses.map(c => `
+        <div class="course-item">
+          <div><b>${c.title}</b> (${c.level})<br>${c.subject} | ${c.duration} | ${c.fee}</div>
+          <button onclick="deleteCourse(${c.id})" class="btn del" style="margin-left:auto;">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    async function addCourse() {
+      const payload = {
+        title: document.getElementById('cTitle').value.trim(),
+        level: document.getElementById('cLevel').value.trim() || '9th Metric',
+        subject: document.getElementById('cSubject').value.trim() || 'General',
+        duration: document.getElementById('cDuration').value.trim() || '3 Months',
+        fee: document.getElementById('cFee').value.trim() || 'Rs. 3,000/month',
+        desc: document.getElementById('cDesc').value.trim() || 'Coaching program'
+      };
+      if (!payload.title) return alert('Program title likhein');
+      try {
+        const res = await fetch(`${API}/admin/courses`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.id) { alert('Program added!'); loadData(); }
+        else alert(data.msg);
+      } catch (err) {
+        alert('Backend chalayein');
+      }
+    }
+
+    async function deleteCourse(id) {
+      if (!confirm('Delete this program?')) return;
+      await fetch(`${API}/admin/courses/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${sessionToken}` }
+      });
+      loadData();
+    }
+
+    async function updateCredentials() {
+      const email = document.getElementById('newEmail').value.trim();
+      const newPassword = document.getElementById('newPass').value.trim();
+      const msg = document.getElementById('credMsg');
+
+      if (!email && !newPassword) {
+        msg.innerText = 'Kuch to likhein';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API}/admin/update-credentials`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}` },
+          body: JSON.stringify({ email, newPassword })
+        });
+        const data = await res.json();
+        msg.innerText = data.msg || 'Updated';
+        document.getElementById('newPass').value = '';
+      } catch (err) {
+        msg.innerText = 'Backend error';
+      }
+    }
+  </script>
+</body>
+</html>
